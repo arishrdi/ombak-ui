@@ -19,6 +19,23 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    id: "into-the-deep",
+    date: "2026-12-07",
+    title: "Into the deep",
+    summary: "Twelve new components bring the library to 114, a new Data category, and a homepage that dives as you scroll.",
+    href: "/docs/components/scroll-depth",
+    changes: [
+      { type: "new", text: "Scroll: Scroll Depth, Wave Progress, Wave Mask Reveal and Tide Timeline.", href: "/docs/components/scroll-depth" },
+      { type: "new", text: "Text: Tide Number fills with water; Sunken Text floats half under it.", href: "/docs/components/tide-number" },
+      { type: "new", text: "Interaction: Wave Compare, Drift Carousel, Wake Trail, and Demo Cursor, which plays hover effects by itself.", href: "/docs/components/wave-compare" },
+      { type: "new", text: "Ripple Image: touch a photo like water (WebGL).", href: "/docs/components/ripple-image" },
+      { type: "new", text: "A new Data category, starting with Swell Chart.", href: "/docs/components/swell-chart" },
+      { type: "improved", text: "The homepage dives as you scroll, with a touchable hero, Bricolage Grotesque headings and coral accents." },
+      { type: "fixed", text: "Caustics no longer goes blank after its props change." },
+      { type: "fixed", text: "Navbar menus no longer warn about duplicate keys when the call to action shares a link's href." },
+    ],
+  },
+  {
     id: "faster-pages",
     date: "2026-11-20",
     title: "Faster pages, smoother waves",

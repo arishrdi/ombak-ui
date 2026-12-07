@@ -17,4 +17,9 @@ export const BLEED = new Set([
   "plankton",
   "rain-ripples",
   "dot-swell",
+  "scroll-depth",
+  "wave-compare",
+  "drift-carousel",
+  "wake-trail",
+  "ripple-image",
 ]);

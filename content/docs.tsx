@@ -825,4 +825,120 @@ toast.error("Upload failed", { duration: 6000 });`,
   <p>Notify me about…</p>
 </BloomPopover>`,
   },
+  "scroll-depth": {
+    demo: "ScrollDepthDemo",
+    stage: "items-start",
+    usage: `import { ScrollDepth } from "@/components/scroll-depth";
+
+<ScrollDepth colors={["#0b4a5e", "#0b2240", "#040812"]} maxDepth={1000}>
+  <section>
+    {/* data-depth-mark fills its [data-depth-value] with its own depth */}
+    <p data-depth-mark><span data-depth-value /> m · Features</p>
+    …
+  </section>
+  <section>…</section>
+</ScrollDepth>`,
+  },
+  "wave-progress": {
+    demo: "WaveProgressDemo",
+    usage: `import { WaveProgress } from "@/components/wave-progress";
+
+// once, anywhere on the page: pinned to the top of the window
+<WaveProgress color="#5ef0c8" height={8} />`,
+  },
+  "wave-mask-reveal": {
+    demo: "WaveMaskRevealDemo",
+    usage: `import { WaveMaskReveal } from "@/components/wave-mask-reveal";
+
+<WaveMaskReveal className="overflow-hidden rounded-2xl">
+  <img src="/photo.jpg" alt="" />
+</WaveMaskReveal>
+
+<WaveMaskReveal from="top" trigger="scroll">…</WaveMaskReveal>`,
+  },
+  "tide-timeline": {
+    demo: "TideTimelineDemo",
+    stage: "items-start",
+    usage: `import { TideTimeline } from "@/components/tide-timeline";
+
+<TideTimeline
+  items={[
+    { date: "Oct 2026", title: "The first wave", description: "Twenty components." },
+    { date: "Nov 2026", title: "Blocks and templates" },
+  ]}
+/>`,
+  },
+  "tide-number": {
+    demo: "TideNumberDemo",
+    usage: `import { TideNumber } from "@/components/tide-number";
+
+<TideNumber value="114" className="font-display text-9xl font-bold" />
+<TideNumber value="98%" level={0.9} color="#ffb199" deep="#ff7a59" />`,
+  },
+  "sunken-text": {
+    demo: "SunkenTextDemo",
+    usage: `import { SunkenText } from "@/components/sunken-text";
+
+<SunkenText text="ombak" className="text-[12rem] font-bold text-foreground/10" />`,
+  },
+  "wave-compare": {
+    demo: "WaveCompareDemo",
+    usage: `import { WaveCompare } from "@/components/wave-compare";
+
+<WaveCompare
+  className="aspect-video rounded-2xl"
+  before={<img src="/before.jpg" alt="" className="object-cover" />}
+  after={<img src="/after.jpg" alt="" className="object-cover" />}
+/>`,
+  },
+  "drift-carousel": {
+    demo: "DriftCarouselDemo",
+    stage: "px-0 md:px-0",
+    usage: `import { DriftCarousel } from "@/components/drift-carousel";
+
+<DriftCarousel label="Projects">
+  {projects.map((p) => (
+    <a key={p.id} href={p.href} className="block w-56">…</a>
+  ))}
+</DriftCarousel>`,
+  },
+  "demo-cursor": {
+    demo: "DemoCursorDemo",
+    usage: `import { DemoCursor } from "@/components/demo-cursor";
+
+// plays the hover effect inside when nobody is using a mouse
+<DemoCursor>
+  <TiltCard>…</TiltCard>
+</DemoCursor>
+
+<DemoCursor mode="click">
+  <RippleButton>Tapped for you</RippleButton>
+</DemoCursor>`,
+  },
+  "wake-trail": {
+    demo: "WakeTrailDemo",
+    stage: "p-0 md:p-0",
+    usage: `import { WakeTrail } from "@/components/wake-trail";
+
+<WakeTrail className="h-[480px] bg-sky-950" color="#bff7ff">
+  <h1>Sail across.</h1>
+</WakeTrail>`,
+  },
+  "ripple-image": {
+    demo: "RippleImageDemo",
+    usage: `import { RippleImage } from "@/components/ripple-image";
+
+// same-origin images, or ones served with CORS headers
+<RippleImage src="/sea.jpg" alt="The sea at dawn" className="aspect-video rounded-2xl" />`,
+  },
+  "swell-chart": {
+    demo: "SwellChartDemo",
+    usage: `import { SwellChart } from "@/components/swell-chart";
+
+<SwellChart
+  data={[1200, 1480, 1390, 1910, 2450, 3100, 4620]}
+  label="Weekly signups"
+  format={(v) => v.toLocaleString()}
+/>`,
+  },
 };

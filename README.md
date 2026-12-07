@@ -6,7 +6,7 @@ Motion components for React: scroll, GSAP and canvas effects you can paste into 
 npx shadcn@latest add https://ombakui.com/r/wave-background.json
 ```
 
-## Components (102)
+## Components (114)
 
 | Component | Category | Dependencies |
 |---|---|---|
@@ -20,6 +20,7 @@ npx shadcn@latest add https://ombakui.com/r/wave-background.json
 | Plankton | Backgrounds | none |
 | Rain Ripples | Backgrounds | none |
 | Dot Swell | Backgrounds | none |
+| Ripple Image | Backgrounds | none |
 | Text Reveal | Text | gsap, @gsap/react |
 | Scramble Text | Text | gsap |
 | Rolling Text | Text | none |
@@ -41,12 +42,18 @@ npx shadcn@latest add https://ombakui.com/r/wave-background.json
 | Rotating Words | Text | none |
 | Tide Text | Text | none |
 | Curved Marquee | Text | none |
+| Tide Number | Text | none |
+| Sunken Text | Text | none |
 | Marquee | Scroll | gsap |
 | Stack Cards | Scroll | gsap, @gsap/react |
 | Image Reveal | Scroll | gsap, @gsap/react |
 | Velocity Skew | Scroll | gsap |
 | Horizontal Scroll | Scroll | gsap, @gsap/react |
 | Parallax Image | Scroll | gsap, @gsap/react |
+| Scroll Depth | Scroll | none |
+| Wave Progress | Scroll | none |
+| Wave Mask Reveal | Scroll | none |
+| Tide Timeline | Scroll | none |
 | Magnetic Button | Buttons | gsap |
 | Ripple Button | Buttons | none |
 | Splash Button | Buttons | none |
@@ -112,6 +119,11 @@ npx shadcn@latest add https://ombakui.com/r/wave-background.json
 | Magnify Dock | Interaction | none |
 | Torch Reveal | Interaction | none |
 | Swipe Stack | Interaction | none |
+| Wave Compare | Interaction | none |
+| Drift Carousel | Interaction | none |
+| Demo Cursor | Interaction | none |
+| Wake Trail | Interaction | none |
+| Swell Chart | Data | none |
 
 ## Project structure
 

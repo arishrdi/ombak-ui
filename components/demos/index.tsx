@@ -102,6 +102,18 @@ import { LightRays } from "@/registry/ombak/light-rays/light-rays";
 import { Plankton } from "@/registry/ombak/plankton/plankton";
 import { RainRipples } from "@/registry/ombak/rain-ripples/rain-ripples";
 import { DotSwell } from "@/registry/ombak/dot-swell/dot-swell";
+import { ScrollDepth } from "@/registry/ombak/scroll-depth/scroll-depth";
+import { WaveProgress } from "@/registry/ombak/wave-progress/wave-progress";
+import { WaveMaskReveal } from "@/registry/ombak/wave-mask-reveal/wave-mask-reveal";
+import { TideTimeline } from "@/registry/ombak/tide-timeline/tide-timeline";
+import { TideNumber } from "@/registry/ombak/tide-number/tide-number";
+import { SunkenText } from "@/registry/ombak/sunken-text/sunken-text";
+import { WaveCompare } from "@/registry/ombak/wave-compare/wave-compare";
+import { DriftCarousel } from "@/registry/ombak/drift-carousel/drift-carousel";
+import { DemoCursor } from "@/registry/ombak/demo-cursor/demo-cursor";
+import { WakeTrail } from "@/registry/ombak/wake-trail/wake-trail";
+import { RippleImage } from "@/registry/ombak/ripple-image/ripple-image";
+import { SwellChart } from "@/registry/ombak/swell-chart/swell-chart";
 import { useEffect, useRef, useState } from "react";
 
 /* Live demos shown in the docs. Each one is also what the "Usage" snippet describes. */
@@ -1515,6 +1527,186 @@ export function BloomPopoverDemo() {
       <BloomPopover trigger="Open above" side="top" align="end" label="About">
         <p className="text-sm text-muted-foreground">Opens above, aligned to the trigger&apos;s end.</p>
       </BloomPopover>
+    </div>
+  );
+}
+
+/* ---------- scroll ---------- */
+
+export function ScrollDepthDemo() {
+  return (
+    <div className="w-full">
+      <p className="mb-6 text-center text-sm text-muted-foreground">Scroll the page ↓ and watch the gauge</p>
+      <ScrollDepth className="overflow-hidden rounded-xl text-white">
+        {[
+          ["Surface", "Sunlight reaches everything."],
+          ["Twilight zone", "The last of the blue fades out."],
+          ["Midnight zone", "Only what glows can be seen."],
+          ["The abyss", "Cold, dark, and very quiet."],
+        ].map(([t, d], i) => (
+          <section key={t} className="flex min-h-[60vh] flex-col justify-center px-8 md:px-14">
+            <p data-depth-mark className="font-mono text-xs tracking-[0.16em] text-cyan-200/80 uppercase">
+              <span data-depth-value>{i * 250}</span> m
+            </p>
+            <p className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">{t}</p>
+            <p className="mt-2 text-white/60">{d}</p>
+          </section>
+        ))}
+      </ScrollDepth>
+    </div>
+  );
+}
+
+export function WaveProgressDemo() {
+  return (
+    <div className="w-full max-w-lg space-y-6 text-center">
+      <WaveProgress />
+      <p className="text-sm text-muted-foreground">The strip at the very top of this window fills as you scroll the page.</p>
+      <div className="mx-auto w-full max-w-sm overflow-hidden rounded-xl border bg-background text-left shadow-sm">
+        <div className="h-2 bg-muted">
+          <WaveProgress fixed={false} className="!h-2" />
+        </div>
+        <div className="space-y-2 p-5">
+          {[92, 80, 86, 64, 74].map((w) => (
+            <span key={w} className="block h-2 rounded-full bg-muted" style={{ width: `${w}%` }} />
+          ))}
+        </div>
+      </div>
+      <p className="text-xs text-muted-foreground">Inline, with fixed={"{false}"}, it sits in the layout instead.</p>
+    </div>
+  );
+}
+
+export function WaveMaskRevealDemo() {
+  return (
+    <div className="grid w-full max-w-3xl gap-4 md:grid-cols-2">
+      <WaveMaskReveal className="overflow-hidden rounded-2xl">
+        <img src="/demo/02.svg" alt="" className="aspect-[4/3] w-full object-cover" />
+      </WaveMaskReveal>
+      <WaveMaskReveal className="overflow-hidden rounded-2xl" from="top" duration={1.8}>
+        <img src="/demo/06.svg" alt="" className="aspect-[4/3] w-full object-cover" />
+      </WaveMaskReveal>
+      <p className="text-center text-xs text-muted-foreground md:col-span-2">Press Replay to watch them rise again.</p>
+    </div>
+  );
+}
+
+export function TideTimelineDemo() {
+  return (
+    <div className="w-full max-w-md py-[10vh]">
+      <p className="mb-8 text-center text-sm text-muted-foreground">Scroll the page ↓</p>
+      <TideTimeline
+        items={[
+          { date: "Oct 2026", title: "The first wave", description: "Twenty motion components and a shadcn registry." },
+          { date: "Nov 2026", title: "Blocks and templates", description: "Whole sections and landing pages, composed from the components." },
+          { date: "Nov 2026", title: "Overlays", description: "Toasts, dialogs, drawers and popovers that move like water." },
+          { date: "Dec 2026", title: "Into the deep", description: "Scroll depth, charts, carousels and a dozen more." },
+        ]}
+      />
+    </div>
+  );
+}
+
+/* ---------- text ---------- */
+
+export function TideNumberDemo() {
+  return (
+    <div className="flex flex-wrap items-end justify-center gap-10">
+      <div className="text-center">
+        <TideNumber value="114" className="font-display text-[8rem] font-bold tracking-tight" />
+        <p className="mt-2 text-sm text-muted-foreground">components and rising</p>
+      </div>
+      <TideNumber value="98%" level={0.9} color="#ffb199" deep="#ff7a59" className="font-display text-7xl font-bold tracking-tight" />
+    </div>
+  );
+}
+
+export function SunkenTextDemo() {
+  return (
+    <div className="w-full text-center">
+      <SunkenText text="ombak" className="font-display text-[clamp(5rem,16vw,11rem)] leading-none font-bold tracking-tighter text-foreground/80" />
+    </div>
+  );
+}
+
+/* ---------- interaction ---------- */
+
+export function WaveCompareDemo() {
+  return (
+    <WaveCompare
+      className="aspect-[16/10] w-full max-w-2xl rounded-2xl"
+      beforeLabel="Grayscale"
+      afterLabel="Color"
+      before={<img src="/demo/01.svg" alt="" className="object-cover grayscale" draggable={false} />}
+      after={<img src="/demo/01.svg" alt="" className="object-cover" draggable={false} />}
+    />
+  );
+}
+
+export function DriftCarouselDemo() {
+  return (
+    <div className="w-full">
+      <DriftCarousel label="Projects">
+        {["01", "02", "03", "04", "05", "06"].map((n, i) => (
+          <a key={n} href="#" onClick={(e) => e.preventDefault()} className="block w-56 rounded-2xl border bg-card p-2 shadow-sm">
+            <img src={`/demo/${n}.svg`} alt="" className="aspect-[4/5] w-full rounded-xl object-cover" draggable={false} />
+            <p className="px-2 pt-3 pb-1 text-sm font-medium">Project {i + 1}</p>
+          </a>
+        ))}
+      </DriftCarousel>
+      <p className="mt-4 text-center text-xs text-muted-foreground">Drag, flick, scroll sideways, or focus it and use the arrow keys.</p>
+    </div>
+  );
+}
+
+export function DemoCursorDemo() {
+  return (
+    <div className="grid w-full max-w-2xl gap-6 sm:grid-cols-2">
+      <DemoCursor>
+        <div className="grid h-40 place-items-center rounded-2xl border bg-card text-sm font-medium transition duration-500 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl">
+          Hover lifts this card
+        </div>
+      </DemoCursor>
+      <DemoCursor mode="click">
+        <div className="grid h-40 place-items-center rounded-2xl border bg-card">
+          <RippleButton>Tapped for you</RippleButton>
+        </div>
+      </DemoCursor>
+      <p className="text-center text-xs text-muted-foreground sm:col-span-2">Keep your mouse still for a moment and they play themselves, one at a time.</p>
+    </div>
+  );
+}
+
+export function WakeTrailDemo() {
+  return (
+    <WakeTrail className="flex h-[440px] w-full items-center justify-center rounded-xl bg-gradient-to-b from-[#0b4a6e] to-[#031421]">
+      <div className="pointer-events-none text-center text-white">
+        <p className="font-display text-5xl font-bold tracking-tight md:text-6xl">Sail across.</p>
+        <p className="mt-3 text-sm text-white/60">Move your cursor or drag a finger through the water.</p>
+      </div>
+    </WakeTrail>
+  );
+}
+
+/* ---------- backgrounds ---------- */
+
+export function RippleImageDemo() {
+  return (
+    <div className="w-full max-w-2xl">
+      <RippleImage src="/demo/05.svg" alt="Abstract shapes in sea colors" className="aspect-[16/10] w-full rounded-2xl" />
+      <p className="mt-4 text-center text-xs text-muted-foreground">Move across it, then click or tap to drop a stone.</p>
+    </div>
+  );
+}
+
+/* ---------- data ---------- */
+
+export function SwellChartDemo() {
+  return (
+    <div className="w-full max-w-xl rounded-2xl border bg-card p-6">
+      <p className="text-sm text-muted-foreground">Weekly signups</p>
+      <p className="mt-1 font-display text-3xl font-bold tracking-tight">4,620</p>
+      <SwellChart className="mt-6" data={[1200, 1480, 1390, 1910, 1820, 2450, 2300, 3100, 2980, 3650, 4020, 4620]} label="Weekly signups" />
     </div>
   );
 }

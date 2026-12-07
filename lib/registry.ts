@@ -26,6 +26,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   navigation: "Navigation",
   forms: "Forms",
   overlays: "Overlays",
+  data: "Data",
 };
 
 const all = registry.items as RegistryItem[];

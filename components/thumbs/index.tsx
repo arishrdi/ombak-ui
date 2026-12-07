@@ -94,6 +94,16 @@ import { LightRays } from "@/registry/ombak/light-rays/light-rays";
 import { Plankton } from "@/registry/ombak/plankton/plankton";
 import { RainRipples } from "@/registry/ombak/rain-ripples/rain-ripples";
 import { DotSwell } from "@/registry/ombak/dot-swell/dot-swell";
+import { WaveMaskReveal } from "@/registry/ombak/wave-mask-reveal/wave-mask-reveal";
+import { TideTimeline } from "@/registry/ombak/tide-timeline/tide-timeline";
+import { TideNumber } from "@/registry/ombak/tide-number/tide-number";
+import { SunkenText } from "@/registry/ombak/sunken-text/sunken-text";
+import { WaveCompare } from "@/registry/ombak/wave-compare/wave-compare";
+import { DriftCarousel } from "@/registry/ombak/drift-carousel/drift-carousel";
+import { DemoCursor } from "@/registry/ombak/demo-cursor/demo-cursor";
+import { WakeTrail } from "@/registry/ombak/wake-trail/wake-trail";
+import { RippleImage } from "@/registry/ombak/ripple-image/ripple-image";
+import { SwellChart } from "@/registry/ombak/swell-chart/swell-chart";
 
 /* Small live previews used on cards (landing bento + components index). */
 
@@ -760,6 +770,119 @@ function BloomPopoverThumb() {
   );
 }
 
+/* ---------- scroll, data and more water ---------- */
+
+function ScrollDepthThumb() {
+  // a still section of the dive: the real component follows the page scroll
+  return (
+    <div className="relative size-full bg-gradient-to-b from-[#0b4a5e] via-[#0b2240] to-[#040812] font-mono text-[10px] tracking-[0.14em] text-white/70 uppercase">
+      <style>{`@keyframes thumb-dive{0%,10%{top:8%}90%,100%{top:88%}}`}</style>
+      {[["0 m", "8%"], ["500 m", "48%"], ["1000 m", "88%"]].map(([m, top]) => (
+        <span key={m} className="absolute left-5 -translate-y-1/2" style={{ top }}>
+          {m}
+        </span>
+      ))}
+      <span className="absolute top-[8%] right-6 bottom-[12%] w-px bg-white/20" />
+      <span className="absolute right-[21px] size-[9px] -translate-y-1/2 rounded-full bg-cyan-300 shadow-[0_0_12px_#67e8f9] motion-safe:animate-[thumb-dive_4s_ease-in-out_infinite_alternate]" style={{ top: "8%" }} />
+    </div>
+  );
+}
+
+function WaveProgressThumb() {
+  const wave = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V20 H0Z'/%3E%3C/svg%3E")`;
+  return (
+    <div className="w-56 overflow-hidden rounded-xl border bg-background shadow-sm">
+      <style>{`@keyframes thumb-read{0%{width:8%}100%{width:92%}}@keyframes thumb-roll{to{mask-position:40px 0;-webkit-mask-position:40px 0}}`}</style>
+      <div className="h-2 bg-muted">
+        <div
+          className="h-full motion-safe:animate-[thumb-read_5s_ease-in-out_infinite_alternate,thumb-roll_1.6s_linear_infinite]"
+          style={{ width: "60%", background: "#5ef0c8", maskImage: wave, WebkitMaskImage: wave, maskSize: "40px 8px", WebkitMaskSize: "40px 8px", maskRepeat: "repeat-x", WebkitMaskRepeat: "repeat-x", transform: "scaleY(-1)" }}
+        />
+      </div>
+      <div className="space-y-2 p-4">
+        {[90, 75, 82, 60].map((w) => (
+          <span key={w} className="block h-1.5 rounded-full bg-muted" style={{ width: `${w}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WaveMaskRevealThumb() {
+  return (
+    <WaveMaskReveal className="h-32 w-48 overflow-hidden rounded-xl" amplitude={12}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/demo/02.svg" alt="" className="size-full object-cover" />
+    </WaveMaskReveal>
+  );
+}
+
+function TideTimelineThumb() {
+  return (
+    <TideTimeline
+      className="w-52 text-left [&_h3]:text-sm [&_ol]:space-y-3"
+      items={[{ title: "First wave" }, { title: "Blocks" }, { title: "Templates" }]}
+    />
+  );
+}
+
+function TideNumberThumb() {
+  return <TideNumber value="102" className="font-display text-7xl font-bold tracking-tight" />;
+}
+
+function SunkenTextThumb() {
+  return <SunkenText text="ombak" className="font-display text-6xl font-bold tracking-tighter" distortion={8} />;
+}
+
+function WaveCompareThumb() {
+  /* eslint-disable @next/next/no-img-element */
+  return (
+    <WaveCompare
+      className="size-full"
+      before={<img src="/demo/03.svg" alt="" className="object-cover grayscale" draggable={false} />}
+      after={<img src="/demo/03.svg" alt="" className="object-cover" draggable={false} />}
+    />
+  );
+  /* eslint-enable @next/next/no-img-element */
+}
+
+function DriftCarouselThumb() {
+  return (
+    <DriftCarousel className="w-full px-4" gap={12}>
+      {["01", "02", "03", "04", "05"].map((n) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={n} src={`/demo/${n}.svg`} alt="" className="h-28 w-24 rounded-xl object-cover" draggable={false} />
+      ))}
+    </DriftCarousel>
+  );
+}
+
+function DemoCursorThumb() {
+  return (
+    <DemoCursor className="p-6">
+      <span className="block rounded-xl border bg-card px-5 py-3 text-sm font-medium transition duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-lg">
+        Plays by itself
+      </span>
+    </DemoCursor>
+  );
+}
+
+function WakeTrailThumb() {
+  return (
+    <WakeTrail className="grid size-full place-items-center bg-gradient-to-b from-[#0b4a6e] to-[#031421]">
+      <span className="pointer-events-none font-display text-2xl font-bold tracking-tight text-white/90">Sail across.</span>
+    </WakeTrail>
+  );
+}
+
+function RippleImageThumb() {
+  return <RippleImage src="/demo/05.svg" alt="" className="size-full" />;
+}
+
+function SwellChartThumb() {
+  return <SwellChart className="w-60" height={110} data={[12, 18, 15, 24, 22, 31, 28, 40, 37, 46]} label="Signups" />;
+}
+
 // Which previews fill the card edge to edge lives in ./bleed.ts.
 export const thumbs: Record<string, { Thumb: ComponentType }> = {
   "wave-background": { Thumb: WaveThumb },
@@ -864,4 +987,16 @@ export const thumbs: Record<string, { Thumb: ComponentType }> = {
   "drift-tooltip": { Thumb: DriftTooltipThumb },
   "tide-drawer": { Thumb: TideDrawerThumb },
   "bloom-popover": { Thumb: BloomPopoverThumb },
+  "scroll-depth": { Thumb: ScrollDepthThumb },
+  "wave-progress": { Thumb: WaveProgressThumb },
+  "wave-mask-reveal": { Thumb: WaveMaskRevealThumb },
+  "tide-timeline": { Thumb: TideTimelineThumb },
+  "tide-number": { Thumb: TideNumberThumb },
+  "sunken-text": { Thumb: SunkenTextThumb },
+  "wave-compare": { Thumb: WaveCompareThumb },
+  "drift-carousel": { Thumb: DriftCarouselThumb },
+  "demo-cursor": { Thumb: DemoCursorThumb },
+  "wake-trail": { Thumb: WakeTrailThumb },
+  "ripple-image": { Thumb: RippleImageThumb },
+  "swell-chart": { Thumb: SwellChartThumb },
 };

@@ -1585,6 +1585,186 @@
       ]
     },
     {
+      "name": "scroll-depth",
+      "type": "registry:component",
+      "title": "Scroll Depth",
+      "description": "A dive: the water behind a section darkens from the surface to the abyss as you scroll, with a depth gauge.",
+      "categories": [
+        "scroll"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/scroll-depth/scroll-depth.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-progress",
+      "type": "registry:component",
+      "title": "Wave Progress",
+      "description": "Reading progress as a strip of water whose surface rolls in a small wave.",
+      "categories": [
+        "scroll"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/wave-progress/wave-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-mask-reveal",
+      "type": "registry:component",
+      "title": "Wave Mask Reveal",
+      "description": "Reveals an image or section behind a rising wave instead of a straight wipe.",
+      "categories": [
+        "scroll"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/wave-mask-reveal/wave-mask-reveal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tide-timeline",
+      "type": "registry:component",
+      "title": "Tide Timeline",
+      "description": "A timeline whose line fills with water as you scroll; each entry lights up as the tide reaches it.",
+      "categories": [
+        "scroll"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/tide-timeline/tide-timeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tide-number",
+      "type": "registry:component",
+      "title": "Tide Number",
+      "description": "An outlined number that floods with water when it scrolls into view.",
+      "categories": [
+        "text"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/tide-number/tide-number.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sunken-text",
+      "type": "registry:component",
+      "title": "Sunken Text",
+      "description": "Text half under water: crisp above the waterline, wavering and tinted below it.",
+      "categories": [
+        "text"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/sunken-text/sunken-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-compare",
+      "type": "registry:component",
+      "title": "Wave Compare",
+      "description": "A before/after slider whose divider is a wave that swells while you drag it.",
+      "categories": [
+        "interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/wave-compare/wave-compare.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "drift-carousel",
+      "type": "registry:component",
+      "title": "Drift Carousel",
+      "description": "A carousel that floats: flick it to glide, and its items bob and lean like boats on a swell.",
+      "categories": [
+        "interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/drift-carousel/drift-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "demo-cursor",
+      "type": "registry:component",
+      "title": "Demo Cursor",
+      "description": "A ghost fingertip that plays hover and click effects by itself while nobody is using a mouse.",
+      "categories": [
+        "interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/demo-cursor/demo-cursor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wake-trail",
+      "type": "registry:component",
+      "title": "Wake Trail",
+      "description": "The V-shaped wake a boat leaves, trailing behind your cursor or finger.",
+      "categories": [
+        "interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/wake-trail/wake-trail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ripple-image",
+      "type": "registry:component",
+      "title": "Ripple Image",
+      "description": "A photo you can touch like water: the cursor trails ripples and a click drops a stone. WebGL.",
+      "categories": [
+        "background"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/ripple-image/ripple-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swell-chart",
+      "type": "registry:component",
+      "title": "Swell Chart",
+      "description": "An area chart that fills like a tide when it scrolls into view, then draws its line. Hover to read values.",
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/ombak/swell-chart/swell-chart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "navbar-floating",
       "type": "registry:block",
       "title": "Navbar Floating",

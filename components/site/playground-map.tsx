@@ -104,6 +104,18 @@ import { RippleDialog } from "@/registry/ombak/ripple-dialog/ripple-dialog";
 import { DriftTooltip } from "@/registry/ombak/drift-tooltip/drift-tooltip";
 import { TideDrawer } from "@/registry/ombak/tide-drawer/tide-drawer";
 import { BloomPopover } from "@/registry/ombak/bloom-popover/bloom-popover";
+import { ScrollDepth } from "@/registry/ombak/scroll-depth/scroll-depth";
+import { WaveProgress } from "@/registry/ombak/wave-progress/wave-progress";
+import { WaveMaskReveal } from "@/registry/ombak/wave-mask-reveal/wave-mask-reveal";
+import { TideTimeline } from "@/registry/ombak/tide-timeline/tide-timeline";
+import { TideNumber } from "@/registry/ombak/tide-number/tide-number";
+import { SunkenText } from "@/registry/ombak/sunken-text/sunken-text";
+import { WaveCompare } from "@/registry/ombak/wave-compare/wave-compare";
+import { DriftCarousel } from "@/registry/ombak/drift-carousel/drift-carousel";
+import { DemoCursor } from "@/registry/ombak/demo-cursor/demo-cursor";
+import { WakeTrail } from "@/registry/ombak/wake-trail/wake-trail";
+import { RippleImage } from "@/registry/ombak/ripple-image/ripple-image";
+import { SwellChart } from "@/registry/ombak/swell-chart/swell-chart";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyComponent = ComponentType<any>;
@@ -211,4 +223,16 @@ export const playgroundMap: Record<string, { Component: AnyComponent; exportName
   "drift-tooltip": { Component: DriftTooltip as AnyComponent, exportName: "DriftTooltip" },
   "tide-drawer": { Component: TideDrawer as AnyComponent, exportName: "TideDrawer" },
   "bloom-popover": { Component: BloomPopover as AnyComponent, exportName: "BloomPopover" },
+  "scroll-depth": { Component: ScrollDepth as AnyComponent, exportName: "ScrollDepth" },
+  "wave-progress": { Component: WaveProgress as AnyComponent, exportName: "WaveProgress" },
+  "wave-mask-reveal": { Component: WaveMaskReveal as AnyComponent, exportName: "WaveMaskReveal" },
+  "tide-timeline": { Component: TideTimeline as AnyComponent, exportName: "TideTimeline" },
+  "tide-number": { Component: TideNumber as AnyComponent, exportName: "TideNumber" },
+  "sunken-text": { Component: SunkenText as AnyComponent, exportName: "SunkenText" },
+  "wave-compare": { Component: WaveCompare as AnyComponent, exportName: "WaveCompare" },
+  "drift-carousel": { Component: DriftCarousel as AnyComponent, exportName: "DriftCarousel" },
+  "demo-cursor": { Component: DemoCursor as AnyComponent, exportName: "DemoCursor" },
+  "wake-trail": { Component: WakeTrail as AnyComponent, exportName: "WakeTrail" },
+  "ripple-image": { Component: RippleImage as AnyComponent, exportName: "RippleImage" },
+  "swell-chart": { Component: SwellChart as AnyComponent, exportName: "SwellChart" },
 };

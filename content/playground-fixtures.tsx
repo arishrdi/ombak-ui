@@ -65,6 +65,7 @@ export const categoryFixture: Record<string, Fixture> = {
   navigation: { children: null },
   forms: { children: null },
   overlays: { children: null },
+  data: { children: null, className: "w-full max-w-xl" },
 };
 
 /** Per-component fixtures. */
@@ -316,6 +317,55 @@ export const fixtures: Record<string, Fixture> = {
     props: { trigger: "Open popover", label: "Example" },
     children: <p className="text-sm">Blooms out of its trigger.</p>,
   },
+  "scroll-depth": {
+    className: "w-full rounded-xl overflow-hidden",
+    children: (
+      <div className="space-y-[40vh] px-8 py-[30vh] text-white">
+        {["Surface", "Twilight zone", "The abyss"].map((t) => (
+          <p key={t} className="font-display text-3xl font-bold tracking-tight">{t}</p>
+        ))}
+      </div>
+    ),
+  },
+  "wave-progress": { props: { fixed: false }, className: "w-full max-w-md rounded-full bg-muted" },
+  "wave-mask-reveal": {
+    className: "w-full max-w-md overflow-hidden rounded-2xl",
+    children: <img src="/demo/02.svg" alt="" className="aspect-[4/3] w-full object-cover" />,
+  },
+  "tide-timeline": {
+    className: "w-full max-w-md",
+    props: {
+      items: [
+        { date: "Jan", title: "First wave", description: "Ten components and a CLI." },
+        { date: "Mar", title: "Blocks", description: "Whole sections, one command." },
+        { date: "Jun", title: "Templates", description: "Complete landing pages." },
+      ],
+    },
+  },
+  "tide-number": { props: { value: "102" }, className: "font-display text-8xl font-bold tracking-tight" },
+  "sunken-text": { props: { text: "ombak" }, className: "font-display text-8xl font-bold tracking-tighter" },
+  "wave-compare": {
+    className: "aspect-[4/3] w-full max-w-md rounded-2xl",
+    props: {
+      before: <img src="/demo/01.svg" alt="" className="object-cover grayscale" />,
+      after: <img src="/demo/01.svg" alt="" className="object-cover" />,
+    },
+  },
+  "drift-carousel": {
+    className: "w-full",
+    children: ["01", "02", "03", "04", "05", "06"].map((n) => (
+      <img key={n} src={`/demo/${n}.svg`} alt="" className="h-44 w-36 rounded-2xl object-cover" />
+    )),
+  },
+  "demo-cursor": {
+    children: <div className="rounded-2xl border bg-card px-8 py-6 text-sm font-medium transition hover:scale-105 hover:shadow-lg">Hover effects play themselves</div>,
+  },
+  "wake-trail": {
+    className: "grid h-[320px] w-full place-items-center rounded-xl bg-gradient-to-b from-[#0b4a6e] to-[#031421]",
+    children: <p className="pointer-events-none font-display text-3xl font-bold tracking-tight text-white">Sail across.</p>,
+  },
+  "ripple-image": { props: { src: "/demo/04.svg", alt: "" }, className: "aspect-[4/3] w-full max-w-md rounded-2xl", children: null },
+  "swell-chart": { props: { data: [12, 18, 15, 24, 22, 31, 28, 40, 37, 46] } },
 };
 
 function ToastButtons() {
