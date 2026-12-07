@@ -72,7 +72,7 @@ export default function Page() {
             <Link
               key={n}
               href={`/docs/components/${n}`}
-              className="surface rounded-full px-3 py-1 font-mono text-[11px] text-muted-foreground transition hover:text-foreground"
+              className="surface inline-flex h-7 items-center rounded-full px-3 font-mono text-[11px] leading-none text-muted-foreground transition hover:text-foreground"
             >
               {getItem(n)?.title}
             </Link>
