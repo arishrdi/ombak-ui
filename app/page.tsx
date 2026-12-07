@@ -1,5 +1,10 @@
 import Link from "next/link";
 import { WaveBackground } from "@/registry/ombak/wave-background/wave-background";
+import { LightRays } from "@/registry/ombak/light-rays/light-rays";
+import { Plankton } from "@/registry/ombak/plankton/plankton";
+import { DepthMark, DepthSea } from "@/components/site/depth-sea";
+import { HomeHero } from "@/components/site/home-hero";
+import { SwellHeadline } from "@/components/site/swell-headline";
 import { TextReveal } from "@/registry/ombak/text-reveal/text-reveal";
 import { Marquee } from "@/registry/ombak/marquee/marquee";
 import { MagneticButton } from "@/registry/ombak/magnetic-button/magnetic-button";
@@ -31,42 +36,32 @@ export default function Home() {
   const installCmd = `npx shadcn@latest add ${registryUrl("wave-background")}`;
 
   return (
-    <main className="overflow-x-clip">
-      {/* ---------- hero ---------- */}
-      <WaveBackground
-        className="grain bg-[#050c16] text-white"
-        colors={HERO_WAVES}
-        baseline={0.9}
-        amplitude={0.06}
-        blur={3}
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
-        />
+    <main className="isolate overflow-x-clip">
+      <DepthSea />
+
+      {/* ---------- hero: the surface ---------- */}
+      <HomeHero>
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(50%_40%_at_50%_0%,rgba(94,240,200,.14),transparent_70%),radial-gradient(40%_50%_at_0%_30%,rgba(23,58,138,.35),transparent_70%),radial-gradient(40%_50%_at_100%_40%,rgba(14,127,191,.18),transparent_70%)]"
         />
-        <div className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-7xl flex-col items-center px-4 pt-[14vh] pb-[26vh] text-center md:px-6">
+        <div id="surface" data-hero className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-7xl flex-col items-center px-4 pt-[14vh] pb-[26vh] text-center md:px-6">
           <Link
             href={`/changelog#${releases[0].id}`}
             className="group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#0b1726]/80 py-1 pr-3.5 pl-1 text-xs text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_0_0_1px_rgba(255,255,255,.1)] transition hover:bg-[#0f1e31]/90 hover:text-white"
           >
-            <span className="rounded-full bg-gradient-to-b from-[#7ff5d6] to-[#3fd1b0] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#04201a] uppercase shadow-[inset_0_1px_0_rgba(255,255,255,.5)]">New</span>
+            <span className="rounded-full bg-gradient-to-b from-[#ffb199] to-[#ff7a59] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#2a0d04] uppercase shadow-[inset_0_1px_0_rgba(255,255,255,.5)]">New</span>
             {releases[0].title} is here: see what&apos;s new
             <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
           </Link>
 
-          <TextReveal
-            as="h1"
-            split="words"
-            trigger="load"
-            stagger={0.06}
-            className="mt-8 max-w-5xl font-display text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-white [text-shadow:0_2px_40px_rgba(94,240,200,.15)]"
-          >
-            Make your website move like water.
-          </TextReveal>
+          <SwellHeadline
+            parts={[
+              { text: "Make your website move" },
+              { text: "like water.", bob: true, className: "font-serif font-normal tracking-[-0.02em] italic text-[#bff7ea]" },
+            ]}
+            className="mt-8 max-w-5xl cursor-default font-display text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.98] font-semibold tracking-[-0.03em] text-white select-none [text-shadow:0_2px_40px_rgba(94,240,200,.15)]"
+          />
 
           <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-white/60">
             Ombak UI is a free library of motion components for React: scroll effects, text animations and interactive
@@ -87,16 +82,20 @@ export default function Home() {
             <span className="min-w-0 flex-1 truncate">{installCmd}</span>
             <CopyButton value={installCmd} className="border-white/10 bg-white/[0.04] text-white/60 hover:text-white" />
           </div>
+          <p className="mt-6 hidden font-mono text-[10.5px] tracking-[0.16em] text-white/35 uppercase md:block">
+            Touch the water · click to splash
+          </p>
         </div>
-      </WaveBackground>
+      </HomeHero>
 
+      <LightRays color="#bff7ff" intensity={0.35} count={8}>
       {/* ---------- marquee band ---------- */}
-      <div className="relative border-b border-hairline bg-background py-6 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      <div className="relative border-b border-hairline py-6 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <Marquee speed={45}>
           {cards.map((c) => (
             <span key={c.name} className="flex items-center gap-12 font-serif text-3xl text-muted-foreground/70 italic md:text-4xl">
               {c.title}
-              <span className="font-sans text-base text-surf/70 not-italic">✦</span>
+              <span className="font-sans text-base text-coral/80 not-italic">✦</span>
             </span>
           ))}
         </Marquee>
@@ -116,12 +115,13 @@ export default function Home() {
           </div>
         ))}
       </section>
+      </LightRays>
 
       {/* ---------- bento ---------- */}
       <section id="components" className="mx-auto max-w-7xl px-4 pb-28 md:px-6">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">The first wave</p>
+            <DepthMark>The first wave</DepthMark>
             <TextReveal as="h2" className="mt-4 max-w-2xl font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
               Hover anything. It all moves.
             </TextReveal>
@@ -162,9 +162,9 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-4 py-28 md:px-6">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="eyebrow">Blocks & templates</p>
+              <DepthMark>Blocks & templates</DepthMark>
               <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
-                Whole pages, <span className="font-serif font-normal tracking-normal italic">one command.</span>
+                Whole pages, <span className="font-serif font-normal tracking-normal text-coral italic">one command.</span>
               </h2>
               <p className="mt-5 max-w-lg text-muted-foreground">
                 {blocks.length} ready-made sections and {templates.length} complete landing pages, composed from the
@@ -232,9 +232,9 @@ export default function Home() {
       <section className="relative border-y border-hairline bg-muted/25">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 md:grid-cols-[1fr_1.4fr] md:px-6 [&>*]:min-w-0">
           <div>
-            <p className="eyebrow">How it works</p>
+            <DepthMark>How it works</DepthMark>
             <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.04em] md:text-5xl">
-              Copy, paste, <span className="font-serif font-normal tracking-normal italic">ride.</span>
+              Copy, paste, <span className="font-serif font-normal tracking-normal text-coral italic">ride.</span>
             </h2>
             <p className="mt-5 max-w-md text-muted-foreground">
               Ombak isn&apos;t an npm package you depend on. The CLI copies the component into your project, so it&apos;s
@@ -261,8 +261,9 @@ export default function Home() {
       </section>
 
       {/* ---------- features ---------- */}
+      <Plankton count={70} radius={160} className="bg-transparent [&>canvas]:hidden dark:[&>canvas]:block">
       <section className="mx-auto max-w-7xl px-4 py-28 md:px-6">
-        <p className="eyebrow">Craft</p>
+        <DepthMark>Craft</DepthMark>
         <TextReveal as="h2" className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.04em] md:text-5xl">
           Pretty on the surface, careful underneath.
         </TextReveal>
@@ -280,6 +281,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </Plankton>
 
       {/* ---------- final CTA ---------- */}
       <section className="px-4 pb-24 md:px-6">
@@ -291,7 +293,7 @@ export default function Home() {
         >
           <div className="flex flex-col items-center px-6 pt-20 pb-36 text-center">
             <h2 className="max-w-3xl font-display text-4xl font-semibold tracking-[-0.045em] md:text-6xl">
-              Make your next site <span className="font-serif font-normal tracking-normal italic">move.</span>
+              Make your next site <span className="font-serif font-normal tracking-normal text-[#ff9b7d] italic">move.</span>
             </h2>
             <p className="mt-5 max-w-lg text-white/60">Free, open source, and one command away.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
