@@ -121,7 +121,7 @@ export default function Page() {
             <p className="text-sm text-muted-foreground">Used directly in this template, on top of what the blocks bring.</p>
             <div className="flex flex-wrap gap-2">
               {parts.components.map((c) => (
-                <Link key={c} href={`/docs/components/${c}`} className="surface rounded-full px-3 py-1 font-mono text-[11px] text-muted-foreground transition hover:text-foreground">
+                <Link key={c} href={`/docs/components/${c}`} className="surface inline-flex h-7 items-center rounded-full px-3 font-mono text-[11px] leading-none text-muted-foreground transition hover:text-foreground">
                   {getItem(c)?.title}
                 </Link>
               ))}

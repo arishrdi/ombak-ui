@@ -65,13 +65,13 @@ export default async function ComponentPage({ params }: Params) {
         </nav>
         <h1 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-5xl">{item.title}</h1>
         <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">{item.description}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           {(deps.length ? deps : ["no dependencies"]).map((d) => (
-            <span key={d} className="surface rounded-full px-3 py-1 font-mono text-[11px] text-muted-foreground">
+            <span key={d} className="surface inline-flex h-7 items-center rounded-full px-3 font-mono text-[11px] leading-none text-muted-foreground">
               {d}
             </span>
           ))}
-          <span className="rounded-full bg-surf/10 px-3 py-1 font-mono text-[11px] text-surf shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--surf)_30%,transparent)]">MIT · free</span>
+          <span className="inline-flex h-7 items-center rounded-full bg-surf/10 px-3 font-mono text-[11px] leading-none text-surf shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--surf)_30%,transparent)]">MIT · free</span>
           <div className="ml-auto flex items-center gap-2">
             <AiMenu prompt={buildPrompt(promptInput, false)} promptWithSource={buildPrompt(promptInput, true)} v0Url={openInV0Url(slug)} />
             <KitButton name={item.name} title={item.title} />
