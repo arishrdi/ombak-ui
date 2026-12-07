@@ -340,6 +340,29 @@
   }
 }
 
+/* ---------- ghost cursor: plays bento previews while nobody is ---------- */
+.ghost-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, color-mix(in oklch, var(--surf) 85%, white) 0 3px, color-mix(in oklch, var(--surf) 18%, transparent) 4px);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--surf) 55%, transparent), 0 0 18px color-mix(in oklch, var(--surf) 35%, transparent);
+  transition: opacity 0.4s ease, scale 0.18s ease;
+}
+.ghost-cursor[data-on="true"] {
+  opacity: 1;
+}
+.ghost-cursor[data-press="true"] {
+  scale: 0.7;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .surface-in,
   .bob {

@@ -143,19 +143,19 @@ export default function Home() {
         </div>
         <div className="grid gap-4 md:grid-cols-6">
           <ComponentCard item={byName["wave-background"]} className="md:col-span-4" tall />
-          <ComponentCard item={byName["magnetic-button"]} className="md:col-span-2" tall />
+          <ComponentCard item={byName["magnetic-button"]} autoplay="hover" className="md:col-span-2" tall />
           <ComponentCard item={byName["text-reveal"]} className="md:col-span-2" />
-          <ComponentCard item={byName["tilt-card"]} className="md:col-span-2" />
-          <ComponentCard item={byName["scramble-text"]} className="md:col-span-2" />
+          <ComponentCard item={byName["tilt-card"]} autoplay="hover" className="md:col-span-2" />
+          <ComponentCard item={byName["scramble-text"]} autoplay="hover" className="md:col-span-2" />
           <ComponentCard item={byName["marquee"]} className="md:col-span-3" />
           <ComponentCard item={byName["rolling-text"]} className="md:col-span-3" />
           <ComponentCard item={byName["count-up"]} className="md:col-span-2" />
           <ComponentCard item={byName["image-reveal"]} className="md:col-span-2" />
           <ComponentCard item={byName["stack-cards"]} className="md:col-span-2" />
-          <ComponentCard item={byName["ripple-grid"]} className="md:col-span-3" tall />
-          <ComponentCard item={byName["glow-card"]} className="md:col-span-3" tall />
+          <ComponentCard item={byName["ripple-grid"]} autoplay="click" className="md:col-span-3" tall />
+          <ComponentCard item={byName["glow-card"]} autoplay="hover" className="md:col-span-3" tall />
           <ComponentCard item={byName["wave-text"]} className="md:col-span-2" />
-          <ComponentCard item={byName["ripple-button"]} className="md:col-span-2" />
+          <ComponentCard item={byName["ripple-button"]} autoplay="click" className="md:col-span-2" />
           <ComponentCard item={byName["typewriter"]} className="md:col-span-2" />
           <ComponentCard item={byName["caustics"]} className="md:col-span-4" tall />
           <ComponentCard item={byName["swipe-stack"]} className="md:col-span-2" tall />
