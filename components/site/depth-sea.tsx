@@ -97,7 +97,7 @@ export function DepthSea() {
 export function DepthMark({ children }: { children: React.ReactNode }) {
   return (
     <p data-depth-mark className="eyebrow">
-      <span className="text-foreground/80 tabular-nums">
+      <span className="text-coral tabular-nums">
         <span data-depth-value>0</span> m
       </span>
       <span className="text-muted-foreground/50">/</span>
