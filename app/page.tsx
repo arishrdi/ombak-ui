@@ -5,11 +5,12 @@ import { Plankton } from "@/registry/ombak/plankton/plankton";
 import { DepthMark, DepthSea } from "@/components/site/depth-sea";
 import { HomeHero } from "@/components/site/home-hero";
 import { SwellHeadline } from "@/components/site/swell-headline";
+import { SunkenWordmark } from "@/components/site/sunken-wordmark";
+import { TideNumber } from "@/components/site/tide-number";
 import { TextReveal } from "@/registry/ombak/text-reveal/text-reveal";
 import { Marquee } from "@/registry/ombak/marquee/marquee";
 import { MagneticButton } from "@/registry/ombak/magnetic-button/magnetic-button";
 import { RollingText } from "@/registry/ombak/rolling-text/rolling-text";
-import { CountUp } from "@/registry/ombak/count-up/count-up";
 import { CodeBlock } from "@/components/site/code-block";
 import { CopyButton } from "@/components/site/copy-button";
 import { ComponentCard } from "@/components/site/component-card";
@@ -101,19 +102,29 @@ export default function Home() {
         </Marquee>
       </div>
 
-      {/* ---------- stats ---------- */}
-      <section className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-24 md:grid-cols-4 md:px-6">
-        {[
-          { value: cards.length, label: "free components, more every week" },
-          { value: 1, label: "command to install any of them" },
-          { value: 100, suffix: "%", label: "of the source in your repo" },
-          { value: 0, prefix: "$", label: "to use, even commercially" },
-        ].map((s) => (
-          <div key={s.label} className="border-hairline px-2 py-6 text-center md:border-l md:first:border-l-0">
-            <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} duration={1.6} className="font-display text-5xl font-semibold tracking-[-0.04em] tabular-nums md:text-6xl" />
-            <p className="mx-auto mt-3 max-w-[16ch] text-[13px] leading-snug text-muted-foreground">{s.label}</p>
+      {/* ---------- stats: the tide so far ---------- */}
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 md:grid-cols-[1.2fr_1fr] md:px-6">
+        <div>
+          <DepthMark>Pasang · the tide so far</DepthMark>
+          <div className="mt-6 flex items-end gap-5">
+            <TideNumber value={String(cards.length)} className="font-display text-[clamp(7rem,20vw,15rem)] font-bold tracking-[-0.05em] tabular-nums" />
+            <p className="mb-[0.6em] max-w-[14ch] text-lg leading-snug text-muted-foreground">
+              free components, <span className="font-serif text-xl text-foreground italic">and rising</span> every week.
+            </p>
           </div>
-        ))}
+        </div>
+        <dl className="divide-y divide-hairline border-y border-hairline">
+          {[
+            ["1", "command to install any of them"],
+            ["100%", "of the source lands in your repo"],
+            ["$0", "to use, even commercially"],
+          ].map(([v, l]) => (
+            <div key={l} className="flex items-baseline gap-6 py-5">
+              <dt className="w-24 shrink-0 font-display text-4xl font-semibold tracking-[-0.04em] tabular-nums">{v}</dt>
+              <dd className="text-[15px] text-muted-foreground">{l}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
       </LightRays>
 
@@ -337,12 +348,10 @@ export default function Home() {
             </ul>
           </div>
         </div>
-        <p
-          aria-hidden
-          className="pointer-events-none mx-auto max-w-7xl -mb-[0.22em] bg-gradient-to-b from-foreground/[0.07] to-transparent bg-clip-text px-4 text-center font-display text-[22vw] leading-none font-semibold tracking-[-0.06em] text-transparent select-none md:px-6 xl:text-[17rem]"
-        >
-          ombak
-        </p>
+        <SunkenWordmark
+          text="ombak"
+          className="pointer-events-none mx-auto -mb-[0.2em] max-w-7xl px-4 text-center font-display text-[22vw] leading-none font-bold tracking-[-0.06em] md:px-6 xl:text-[17rem]"
+        />
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 border-t border-hairline px-4 py-6 text-xs text-muted-foreground md:px-6">
           <span>© 2026 Ombak UI</span>
           <span>Free components are MIT licensed.</span>
