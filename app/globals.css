@@ -261,9 +261,119 @@
   animation-delay: calc(var(--b, 0) * 110ms);
 }
 
+/* ---------- tide number: a numeral that fills with water ---------- */
+@property --level {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --flow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.tide-number {
+  line-height: 1;
+  /* room for the last glyph, which negative tracking pushes past the box the fill is clipped to */
+  padding-inline-end: 0.08em;
+}
+.tide-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklch, var(--foreground) 22%, transparent);
+}
+.tide-fill {
+  --level: 0;
+  color: transparent;
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--surf) 92%, white), var(--surf) 35%, color-mix(in oklch, var(--deep) 75%, var(--surf)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q25 0 50 8 T100 8 V200 H0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q25 0 50 8 T100 8 V200 H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 0.55em 2em;
+  mask-size: 0.55em 2em;
+  -webkit-mask-position: calc(var(--flow) * 0.55em) calc((1 - var(--level)) * 1em);
+  mask-position: calc(var(--flow) * 0.55em) calc((1 - var(--level)) * 1em);
+  transition: --level 2.8s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tide-flow 2.2s linear infinite paused;
+}
+.tide-number[data-filled="true"] .tide-fill {
+  --level: var(--full, 0.76);
+}
+.tide-number[data-visible="true"] .tide-fill {
+  animation-play-state: running;
+}
+@keyframes tide-flow {
+  to {
+    --flow: 1;
+  }
+}
+
+/* ---------- footer wordmark, half under water ---------- */
+.sunken {
+  --waterline: 54%;
+}
+.sunken-above {
+  color: color-mix(in oklch, var(--foreground) 9%, transparent);
+  clip-path: inset(0 0 calc(100% - var(--waterline)) 0);
+}
+.sunken-below {
+  color: color-mix(in oklch, var(--surf) 13%, transparent);
+  clip-path: inset(var(--waterline) 0 0 0);
+}
+.sunken-line {
+  top: calc(var(--waterline) - 6px);
+  height: 12px;
+  opacity: 0.55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q30 0 60 6 T120 6' fill='none' stroke='%235ef0c8' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 12px;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  animation: sunken-roll 6s linear infinite paused;
+}
+.sunken[data-visible="true"] .sunken-line {
+  animation-play-state: running;
+}
+@keyframes sunken-roll {
+  to {
+    background-position-x: 120px;
+  }
+}
+
+/* ---------- ghost cursor: plays bento previews while nobody is ---------- */
+.ghost-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, color-mix(in oklch, var(--surf) 85%, white) 0 3px, color-mix(in oklch, var(--surf) 18%, transparent) 4px);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--surf) 55%, transparent), 0 0 18px color-mix(in oklch, var(--surf) 35%, transparent);
+  transition: opacity 0.4s ease, scale 0.18s ease;
+}
+.ghost-cursor[data-on="true"] {
+  opacity: 1;
+}
+.ghost-cursor[data-press="true"] {
+  scale: 0.7;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .surface-in,
   .bob {
+    animation: none;
+  }
+  .tide-fill {
+    --level: var(--full, 0.76);
+    transition: none;
+    animation: none;
+  }
+  .sunken-line {
     animation: none;
   }
   .glow-border::before,

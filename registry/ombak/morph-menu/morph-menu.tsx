@@ -69,7 +69,7 @@ export function MorphMenu({ links, align = "right", className }: MorphMenuProps)
         <style>{`@keyframes ombak-menu-in{from{opacity:0;transform:scale(.96) translateY(-6px)}}@keyframes ombak-menu-link{from{opacity:0;transform:translateY(10px)}}`}</style>
         <ul>
           {links.map((l, i) => (
-            <li key={l.href} className="motion-reduce:!animate-none" style={{ animation: open ? `ombak-menu-link .4s cubic-bezier(.2,.8,.2,1) ${80 + i * 50}ms both` : undefined }}>
+            <li key={`${i}-${l.href}`} className="motion-reduce:!animate-none" style={{ animation: open ? `ombak-menu-link .4s cubic-bezier(.2,.8,.2,1) ${80 + i * 50}ms both` : undefined }}>
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}

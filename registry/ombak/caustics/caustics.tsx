@@ -69,13 +69,19 @@ export function Caustics({
   className,
 }: CausticsProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const wrap = wrapRef.current;
-    const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl", { antialias: false, premultipliedAlpha: false });
-    if (!wrap || !canvas || !gl) return; // the wrapper's gradient stays as the fallback
+    if (!wrap) return;
+    // A fresh canvas per run: cleanup releases the GPU context, and a canvas whose context was
+    // lost can never draw again, so reusing one would leave a blank (or broken) box whenever the
+    // effect re-runs: on prop changes, and twice on mount in development.
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.className = "pointer-events-none absolute inset-0 -z-10 size-full";
+    const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+    if (!gl) return; // the wrapper's gradient stays as the fallback
+    wrap.prepend(canvas);
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -87,7 +93,10 @@ export function Caustics({
     gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      canvas.remove();
+      return;
+    }
     gl.useProgram(prog);
 
     const buf = gl.createBuffer();
@@ -145,7 +154,12 @@ export function Caustics({
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
     resize();
-    if (reduced) return () => ro.disconnect();
+    if (reduced)
+      return () => {
+        ro.disconnect();
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        canvas.remove();
+      };
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -167,6 +181,7 @@ export function Caustics({
       wrap.removeEventListener("pointermove", onMove);
       wrap.removeEventListener("pointerleave", onLeave);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
+      canvas.remove();
     };
   }, [color, deep, scale, speed, intensity, interactive]);
 
@@ -176,7 +191,6 @@ export function Caustics({
       className={cn("relative isolate overflow-hidden", className)}
       style={{ background: `radial-gradient(120% 90% at 50% 0%, ${color}55, ${deep} 70%)` }}
     >
-      <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full" />
       {children}
     </div>
   );

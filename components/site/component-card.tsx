@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BLEED } from "@/components/thumbs/bleed";
 import { LazyThumb } from "./lazy-thumb";
 import { KitButton } from "./kit-button";
+import { GhostCursor, type GhostMode } from "./ghost-cursor";
 import { cn } from "@/lib/utils";
 
 export type CardItem = { name: string; title: string; description: string; category: string };
@@ -13,7 +14,8 @@ export type CardItem = { name: string; title: string; description: string; categ
  * The link is a transparent layer over the whole card; the preview sits above it, so previews can
  * contain real buttons and links (no interactive elements nested inside an <a>).
  */
-export function ComponentCard({ item, className, tall }: { item: CardItem; className?: string; tall?: boolean }) {
+/** `autoplay` lets a ghost cursor play the preview while the visitor isn't using a mouse. */
+export function ComponentCard({ item, className, tall, autoplay }: { item: CardItem; className?: string; tall?: boolean; autoplay?: GhostMode }) {
   const bleed = BLEED.has(item.name);
   return (
     <div
@@ -36,6 +38,7 @@ export function ComponentCard({ item, className, tall }: { item: CardItem; class
           className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
         />
         <LazyThumb name={item.name} bleed={bleed} />
+        {autoplay && <GhostCursor mode={autoplay} />}
         {/* shown on hover/focus, always once added, and always on touch screens */}
         <span className="absolute top-2.5 right-2.5 z-[3] opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100 has-[[aria-pressed=true]]:opacity-100 [@media(hover:none)]:opacity-100">
           <KitButton name={item.name} title={item.title} variant="icon" />

@@ -37,11 +37,11 @@ export function HoverNav({ links, current, className }: HoverNavProps) {
         className="pointer-events-none absolute inset-y-0 rounded-full bg-muted transition-all duration-300 ease-[cubic-bezier(.3,.7,.2,1)] motion-reduce:transition-none"
         style={{ left: hl.left, width: hl.width, opacity: hl.visible ? 1 : 0 }}
       />
-      {links.map((l) => {
+      {links.map((l, i) => {
         const isCurrent = current === l.href;
         return (
           <a
-            key={l.href}
+            key={`${i}-${l.href}`}
             href={l.href}
             aria-current={isCurrent ? "page" : undefined}
             onPointerEnter={(e) => show(e.currentTarget)}
